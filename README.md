@@ -1,15 +1,20 @@
-# Pascal Editor
+# workbuddy-editor
+
+> **Fork 说明**：本仓库 fork 自 [pascalorg/editor](https://github.com/pascalorg/editor)（MIT License，Copyright © 2026 Pascal Group Inc.），并在其基础上进行了商用化改造。
 
 A 3D building editor built with React Three Fiber and WebGPU.
 
 [![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![npm @pascal-app/core](https://img.shields.io/npm/v/@pascal-app/core?label=%40pascal-app%2Fcore)](https://www.npmjs.com/package/@pascal-app/core)
-[![npm @pascal-app/viewer](https://img.shields.io/npm/v/@pascal-app/viewer?label=%40pascal-app%2Fviewer)](https://www.npmjs.com/package/@pascal-app/viewer)
-[![Discord](https://img.shields.io/badge/Discord-Join%20Server-5865F2?logo=discord&logoColor=white)](https://discord.gg/SaBRA9t2)
-[![X (Twitter)](https://img.shields.io/badge/follow-%40pascal__app-black?logo=x&logoColor=white)](https://x.com/pascal_app)
 
-https://github.com/user-attachments/assets/8b50e7cf-cebe-4579-9cf3-8786b35f7b6b
+---
 
+## 改造内容
+
+- 移除了 `agentation`（PolyForm Shield 许可证）和 `react-scan` CDN 引用等开发专用工具
+- 替换了原始隐私政策和服务条款页面
+- 添加了 MIT 版权声明角标
+
+---
 
 
 ## Repository Architecture
