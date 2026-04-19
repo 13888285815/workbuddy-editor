@@ -1,10 +1,13 @@
 # workbuddy-editor
 
-> **Fork 说明**：本仓库 fork 自 [pascalorg/editor](https://github.com/pascalorg/editor)（MIT License，Copyright © 2026 Pascal Group Inc.），并在其基础上进行了商用化改造。
+> **Fork 说明**：本仓库 fork 自 [pascalorg/editor](https://github.com/pascalorg/editor)（MIT License，Copyright © 2026 Pascal Group Inc.），并在其基础上进行了商用化改造和全面中文本地化。
+
+**🌐 [在线演示 / Live Demo](https://workbuddy-editor-clhejxjx9-zzx-projects-bdf7c525.vercel.app)**
 
 A 3D building editor built with React Three Fiber and WebGPU.
 
 [![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Live Demo](https://img.shields.io/badge/demo-online-green.svg)](https://workbuddy-editor-clhejxjx9-zzx-projects-bdf7c525.vercel.app)
 
 ---
 
