@@ -32,26 +32,26 @@ import { ToggleControl } from '../controls/toggle-control'
 import { PanelWrapper } from './panel-wrapper'
 
 const RAILING_MODE_OPTIONS: { label: string; value: StairRailingMode }[] = [
-  { label: 'None', value: 'none' },
-  { label: 'Left', value: 'left' },
-  { label: 'Right', value: 'right' },
-  { label: 'Both', value: 'both' },
+  { label: '无', value: 'none' },
+  { label: '左', value: 'left' },
+  { label: '右', value: 'right' },
+  { label: '双侧', value: 'both' },
 ]
 
 const STAIR_TYPE_OPTIONS: { label: string; value: StairType }[] = [
-  { label: 'Straight', value: 'straight' },
-  { label: 'Curved', value: 'curved' },
-  { label: 'Spiral', value: 'spiral' },
+  { label: '直梯', value: 'straight' },
+  { label: '弧形', value: 'curved' },
+  { label: '螺旋', value: 'spiral' },
 ]
 
 const TOP_LANDING_MODE_OPTIONS: { label: string; value: StairTopLandingMode }[] = [
-  { label: 'None', value: 'none' },
-  { label: 'Integrated', value: 'integrated' },
+  { label: '无', value: 'none' },
+  { label: '集成', value: 'integrated' },
 ]
 
 const STAIR_SLAB_OPENING_OPTIONS: { label: string; value: StairSlabOpeningMode }[] = [
-  { label: 'None', value: 'none' },
-  { label: 'Destination', value: 'destination' },
+  { label: '无', value: 'none' },
+  { label: '目标层', value: 'destination' },
 ]
 
 export function StairPanel() {
@@ -236,10 +236,10 @@ export function StairPanel() {
     <PanelWrapper
       icon="/icons/stairs.png"
       onClose={handleClose}
-      title={node.name || 'Staircase'}
+      title={node.name || '楼梯'}
       width={300}
     >
-      <PanelSection title="Type">
+      <PanelSection title="类型">
         <SegmentedControl
           onChange={(value) =>
             handleUpdate(
@@ -257,11 +257,11 @@ export function StairPanel() {
         />
       </PanelSection>
 
-      <PanelSection title="Opening">
+      <PanelSection title="开口">
         <div className="space-y-3">
           <ToggleControl
             checked={(node.slabOpeningMode ?? 'none') === 'destination'}
-            label="Auto Cutout"
+            label="自动开洞"
             onChange={(checked) =>
               handleUpdate({
                 slabOpeningMode: checked ? 'destination' : 'none',
@@ -271,7 +271,7 @@ export function StairPanel() {
 
           <div className="space-y-1.5">
             <div className="px-1 text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
-              From Level
+              起始楼层
             </div>
             <select
               className="h-9 w-full rounded-lg border border-border/50 bg-[#2C2C2E] px-3 text-sm text-foreground"
@@ -280,7 +280,7 @@ export function StairPanel() {
             >
               {levels.map((level) => (
                 <option key={level.id} value={level.id}>
-                  {level.name || `Level ${level.level + 1}`}
+                  {level.name || `楼层 ${level.level + 1}`}
                 </option>
               ))}
             </select>
@@ -288,7 +288,7 @@ export function StairPanel() {
 
           <div className="space-y-1.5">
             <div className="px-1 text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
-              To Level
+              目标楼层
             </div>
             <select
               className="h-9 w-full rounded-lg border border-border/50 bg-[#2C2C2E] px-3 text-sm text-foreground"
@@ -297,7 +297,7 @@ export function StairPanel() {
             >
               {levels.map((level) => (
                 <option key={level.id} value={level.id}>
-                  {level.name || `Level ${level.level + 1}`}
+                  {level.name || `楼层 ${level.level + 1}`}
                 </option>
               ))}
             </select>
@@ -311,7 +311,7 @@ export function StairPanel() {
 
           {(node.slabOpeningMode ?? 'none') === 'destination' ? (
             <MetricControl
-              label="Opening Offset"
+              label="开口偏移"
               max={0.5}
               min={0}
               onChange={(value) => handleUpdate({ openingOffset: value })}
@@ -325,7 +325,7 @@ export function StairPanel() {
       </PanelSection>
 
       {node.stairType === 'straight' && (
-        <PanelSection title="Segments">
+        <PanelSection title="分段">
           <div className="flex flex-col gap-1">
             {segments.map((seg, i) => (
               <button
@@ -334,20 +334,20 @@ export function StairPanel() {
                 onClick={() => handleSelectSegment(seg.id)}
                 type="button"
               >
-                <span className="truncate">{seg.name || `Segment ${i + 1}`}</span>
-                <span className="text-muted-foreground text-xs capitalize">{seg.segmentType}</span>
+                <span className="truncate">{seg.name || `分段 ${i + 1}`}</span>
+                <span className="text-muted-foreground text-xs capitalize">{seg.segmentType === 'stair' ? '梯段' : seg.segmentType === 'landing' ? '平台' : seg.segmentType}</span>
               </button>
             ))}
           </div>
           <div className="flex gap-1.5">
             <ActionButton
               icon={<Plus className="h-3.5 w-3.5" />}
-              label="Add flight"
+              label="添加梯段"
               onClick={handleAddFlight}
             />
             <ActionButton
               icon={<Plus className="h-3.5 w-3.5" />}
-              label="Add landing"
+              label="添加平台"
               onClick={handleAddLanding}
             />
           </div>
@@ -355,9 +355,9 @@ export function StairPanel() {
       )}
 
       {(node.stairType === 'curved' || node.stairType === 'spiral') && (
-        <PanelSection title="Geometry">
+        <PanelSection title="几何">
           <MetricControl
-            label="Width"
+            label="宽度"
             max={10}
             min={0.4}
             onChange={(value) => handleUpdate({ width: value })}
@@ -367,7 +367,7 @@ export function StairPanel() {
             value={Math.round((node.width ?? 1) * 100) / 100}
           />
           <MetricControl
-            label="Rise"
+            label="总升高"
             max={10}
             min={0.2}
             onChange={(value) => handleUpdate({ totalRise: value })}
@@ -377,7 +377,7 @@ export function StairPanel() {
             value={Math.round((node.totalRise ?? 2.5) * 100) / 100}
           />
           <MetricControl
-            label="Steps"
+            label="踏步数"
             max={32}
             min={2}
             onChange={(value) => handleUpdate({ stepCount: Math.max(2, Math.round(value)) })}
@@ -389,13 +389,13 @@ export function StairPanel() {
           {node.stairType !== 'spiral' && (
             <ToggleControl
               checked={node.fillToFloor ?? true}
-              label="Fit To Floor"
+              label="贴合地面"
               onChange={(checked) => handleUpdate({ fillToFloor: checked })}
             />
           )}
           {(node.stairType === 'spiral' || !(node.fillToFloor ?? true)) && (
             <MetricControl
-              label="Thickness"
+              label="厚度"
               max={1}
               min={0.02}
               onChange={(value) => handleUpdate({ thickness: value })}
@@ -406,7 +406,7 @@ export function StairPanel() {
             />
           )}
           <MetricControl
-            label="Inner Radius"
+            label="内半径"
             max={10}
             min={node.stairType === 'spiral' ? 0.05 : 0.2}
             onChange={(value) => handleUpdate({ innerRadius: value })}
@@ -416,7 +416,7 @@ export function StairPanel() {
             value={Math.round((node.innerRadius ?? 0.9) * 100) / 100}
           />
           <SliderControl
-            label="Sweep"
+            label="扫掠角"
             max={node.stairType === 'spiral' ? 720 : 270}
             min={node.stairType === 'spiral' ? -720 : -270}
             onChange={(degrees) => handleUpdate({ sweepAngle: (degrees * Math.PI) / 180 })}
@@ -434,7 +434,7 @@ export function StairPanel() {
               />
               {(node.topLandingMode ?? 'none') === 'integrated' && (
                 <MetricControl
-                  label="Top Landing"
+                  label="顶部平台"
                   max={5}
                   min={0.3}
                   onChange={(value) => handleUpdate({ topLandingDepth: value })}
@@ -446,12 +446,12 @@ export function StairPanel() {
               )}
               <ToggleControl
                 checked={node.showCenterColumn ?? true}
-                label="Center Column"
+                label="中心柱"
                 onChange={(checked) => handleUpdate({ showCenterColumn: checked })}
               />
               <ToggleControl
                 checked={node.showStepSupports ?? true}
-                label="Step Supports"
+                label="踏步支撑"
                 onChange={(checked) => handleUpdate({ showStepSupports: checked })}
               />
             </>
@@ -459,7 +459,7 @@ export function StairPanel() {
         </PanelSection>
       )}
 
-      <PanelSection title="Position">
+      <PanelSection title="位置">
         <SliderControl
           label="X"
           max={50}
@@ -503,7 +503,7 @@ export function StairPanel() {
           value={Math.round(node.position[2] * 100) / 100}
         />
         <SliderControl
-          label="Rotation"
+          label="旋转"
           max={180}
           min={-180}
           onChange={(degrees) => {
@@ -532,7 +532,7 @@ export function StairPanel() {
         </div>
       </PanelSection>
 
-      <PanelSection title="Railing">
+      <PanelSection title="栏杆">
         <SegmentedControl
           onChange={(value) => handleUpdate({ railingMode: value })}
           options={RAILING_MODE_OPTIONS}
@@ -540,7 +540,7 @@ export function StairPanel() {
         />
         {(node.railingMode ?? 'none') !== 'none' && (
           <SliderControl
-            label="Height"
+            label="高度"
             max={1.4}
             min={0.7}
             onChange={(value) => handleUpdate({ railingHeight: value })}
@@ -552,23 +552,23 @@ export function StairPanel() {
         )}
       </PanelSection>
 
-      <PanelSection title="Actions">
+      <PanelSection title="操作">
         <ActionGroup>
-          <ActionButton icon={<Move className="h-3.5 w-3.5" />} label="Move" onClick={handleMove} />
+          <ActionButton icon={<Move className="h-3.5 w-3.5" />} label="移动" onClick={handleMove} />
           <ActionButton
             icon={<Copy className="h-3.5 w-3.5" />}
-            label="Duplicate"
+            label="复制"
             onClick={handleDuplicate}
           />
           <ActionButton
             className="hover:bg-red-500/20"
             icon={<Trash2 className="h-3.5 w-3.5 text-red-400" />}
-            label="Delete"
+            label="删除"
             onClick={handleDelete}
           />
         </ActionGroup>
       </PanelSection>
-      <PanelSection title="Material">
+      <PanelSection title="材质">
         <MaterialPicker
           nodeType="stair"
           onChange={handleMaterialChange}

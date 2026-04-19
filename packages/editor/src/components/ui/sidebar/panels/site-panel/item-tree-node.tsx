@@ -84,7 +84,7 @@ export const ItemTreeNode = memo(function ItemTreeNode({
   const handleStopEditing = useCallback(() => setIsEditing(false), [])
 
   const iconSrc = CATEGORY_ICONS[asset?.category ?? ''] || '/icons/couch.png'
-  const defaultName = asset?.name || 'Item'
+  const defaultName = asset?.name || '家具'
   const hasChildren = children.length > 0
 
   return (

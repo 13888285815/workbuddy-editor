@@ -13,14 +13,14 @@ type FenceStyleValue = 'slat' | 'rail' | 'privacy'
 type FenceBaseStyleValue = 'grounded' | 'floating'
 
 const FENCE_STYLE_OPTIONS: { label: string; value: FenceStyleValue }[] = [
-  { label: 'Slat', value: 'slat' },
-  { label: 'Rail', value: 'rail' },
-  { label: 'Privacy', value: 'privacy' },
+  { label: '板条', value: 'slat' },
+  { label: '横杆', value: 'rail' },
+  { label: '隐私', value: 'privacy' },
 ]
 
 const FENCE_BASE_STYLE_OPTIONS: { label: string; value: FenceBaseStyleValue }[] = [
-  { label: 'Grounded', value: 'grounded' },
-  { label: 'Floating', value: 'floating' },
+  { label: '落地', value: 'grounded' },
+  { label: '悬浮', value: 'floating' },
 ]
 
 export function FencePanel() {
@@ -91,10 +91,10 @@ export function FencePanel() {
     <PanelWrapper
       icon="/icons/build.png"
       onClose={handleClose}
-      title={node.name || 'Fence'}
+      title={node.name || '围栏'}
       width={300}
     >
-      <PanelSection title="Style">
+      <PanelSection title="样式">
         <SegmentedControl
           onChange={(value) => handleUpdate({ style: value })}
           options={FENCE_STYLE_OPTIONS}
@@ -108,9 +108,9 @@ export function FencePanel() {
         />
       </PanelSection>
 
-      <PanelSection title="Dimensions">
+      <PanelSection title="尺寸">
         <SliderControl
-          label="Length"
+          label="长度"
           max={50}
           min={0.1}
           onChange={handleUpdateLength}
@@ -120,7 +120,7 @@ export function FencePanel() {
           value={length}
         />
         <SliderControl
-          label="Height"
+          label="高度"
           max={4}
           min={0.4}
           onChange={(value) => handleUpdate({ height: Math.max(0.4, value) })}
@@ -130,7 +130,7 @@ export function FencePanel() {
           value={node.height}
         />
         <SliderControl
-          label="Thickness"
+          label="厚度"
           max={0.5}
           min={0.03}
           onChange={(value) => handleUpdate({ thickness: Math.max(0.03, value) })}
@@ -141,9 +141,9 @@ export function FencePanel() {
         />
       </PanelSection>
 
-      <PanelSection title="Structure">
+      <PanelSection title="结构">
         <SliderControl
-          label="Base Height"
+          label="基座高度"
           max={1}
           min={0.04}
           onChange={(value) => handleUpdate({ baseHeight: Math.max(0.04, value) })}
@@ -153,7 +153,7 @@ export function FencePanel() {
           value={node.baseHeight}
         />
         <SliderControl
-          label="Top Rail"
+          label="顶部横杆"
           max={0.25}
           min={0.01}
           onChange={(value) => handleUpdate({ topRailHeight: Math.max(0.01, value) })}
@@ -163,7 +163,7 @@ export function FencePanel() {
           value={node.topRailHeight}
         />
         <SliderControl
-          label="Post Spacing"
+          label="立柱间距"
           max={5}
           min={0.2}
           onChange={(value) => handleUpdate({ postSpacing: Math.max(0.2, value) })}
@@ -173,7 +173,7 @@ export function FencePanel() {
           value={node.postSpacing}
         />
         <SliderControl
-          label="Post Size"
+          label="立柱尺寸"
           max={0.4}
           min={0.01}
           onChange={(value) => handleUpdate({ postSize: Math.max(0.01, value) })}
@@ -183,7 +183,7 @@ export function FencePanel() {
           value={node.postSize}
         />
         <SliderControl
-          label="Ground Clear"
+          label="离地间隙"
           max={0.6}
           min={0}
           onChange={(value) => handleUpdate({ groundClearance: Math.max(0, value) })}
@@ -193,7 +193,7 @@ export function FencePanel() {
           value={node.groundClearance}
         />
         <SliderControl
-          label="Edge Inset"
+          label="边缘内缩"
           max={0.25}
           min={0.005}
           onChange={(value) => handleUpdate({ edgeInset: Math.max(0.005, value) })}
@@ -204,7 +204,7 @@ export function FencePanel() {
         />
       </PanelSection>
 
-      <PanelSection title="Material">
+      <PanelSection title="材质">
         <MaterialPicker
           nodeType="fence"
           onChange={handleCustomMaterialChange}

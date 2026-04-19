@@ -75,7 +75,7 @@ export function MaterialPicker({
       {(catalogItems.length > 0 || onChange) && (
         <div className="space-y-2">
           {catalogItems.length > 0 ? (
-            <div className="text-gray-500 text-xs uppercase tracking-[0.16em]">Library</div>
+            <div className="text-gray-500 text-xs uppercase tracking-[0.16em]">材质库</div>
           ) : null}
           <div className="flex flex-wrap gap-1.5">
             {catalogItems.map((item) => (
@@ -111,10 +111,10 @@ export function MaterialPicker({
                     : 'border-gray-300 bg-white text-gray-500 hover:border-gray-400'
                 }`}
                 onClick={handleCustomOpen}
-                title="Custom"
+                title="自定义"
                 type="button"
               >
-                Custom
+                自定义
               </button>
             ) : null}
           </div>
@@ -124,7 +124,7 @@ export function MaterialPicker({
       {showCustom && onChange && (
         <div className="space-y-2 pt-2">
           <div className="flex items-center gap-2">
-            <label className="w-16 text-gray-500 text-xs">Color</label>
+            <label className="w-16 text-gray-500 text-xs">颜色</label>
             <input
               className="h-7 w-12 cursor-pointer rounded border border-gray-300"
               onChange={(e) => handlePropertyChange('color', e.target.value)}
@@ -140,7 +140,7 @@ export function MaterialPicker({
           </div>
 
           <div className="flex items-center gap-2">
-            <label className="w-16 text-gray-500 text-xs">Roughness</label>
+            <label className="w-16 text-gray-500 text-xs">粗糙度</label>
             <input
               className="h-1.5 flex-1 cursor-pointer appearance-none rounded-lg bg-gray-200"
               max={1}
@@ -156,7 +156,7 @@ export function MaterialPicker({
           </div>
 
           <div className="flex items-center gap-2">
-            <label className="w-16 text-gray-500 text-xs">Metalness</label>
+            <label className="w-16 text-gray-500 text-xs">金属度</label>
             <input
               className="h-1.5 flex-1 cursor-pointer appearance-none rounded-lg bg-gray-200"
               max={1}
@@ -172,7 +172,7 @@ export function MaterialPicker({
           </div>
 
           <div className="flex items-center gap-2">
-            <label className="w-16 text-gray-500 text-xs">Opacity</label>
+            <label className="w-16 text-gray-500 text-xs">不透明度</label>
             <input
               className="h-1.5 flex-1 cursor-pointer appearance-none rounded-lg bg-gray-200"
               max={1}
@@ -194,7 +194,7 @@ export function MaterialPicker({
           </div>
 
           <div className="flex items-center gap-2">
-            <label className="w-16 text-gray-500 text-xs">Side</label>
+            <label className="w-16 text-gray-500 text-xs">面</label>
             <select
               className="h-7 flex-1 rounded border border-gray-300 px-2 text-xs"
               onChange={(e) =>
@@ -202,9 +202,9 @@ export function MaterialPicker({
               }
               value={currentProps.side}
             >
-              <option value="front">Front</option>
-              <option value="back">Back</option>
-              <option value="double">Double</option>
+              <option value="front">正面</option>
+              <option value="back">背面</option>
+              <option value="double">双面</option>
             </select>
           </div>
         </div>

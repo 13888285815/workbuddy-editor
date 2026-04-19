@@ -51,7 +51,7 @@ export const FenceTreeNode = memo(function FenceTreeNode({
       isVisible={node.visible !== false}
       label={
         <InlineRenameInput
-          defaultName="Fence"
+          defaultName="围栏"
           isEditing={isEditing}
           node={node}
           onStartEditing={() => setIsEditing(true)}

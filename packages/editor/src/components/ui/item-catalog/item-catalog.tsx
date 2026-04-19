@@ -15,6 +15,32 @@ import { CATALOG_ITEMS } from './catalog-items'
 
 const PLACEMENT_TAGS = new Set(['floor', 'wall', 'ceiling', 'countertop'])
 
+const TAG_LABELS: Record<string, string> = {
+  floor: '地面',
+  wall: '墙面',
+  ceiling: '吊顶',
+  countertop: '台面',
+  garage: '车库',
+  structure: '结构',
+  fencing: '围栏',
+  vegetation: '植被',
+  leisure: '休闲',
+  seating: '座椅',
+  kids: '儿童',
+  sports: '运动',
+  decor: '装饰',
+  electronics: '电子',
+  large: '大型',
+  storage: '储物',
+  climate: '温控',
+  electrical: '电气',
+  safety: '安全',
+  dining: '用餐',
+  office: '办公',
+  bedroom: '卧室',
+  lighting: '照明',
+}
+
 export function ItemCatalog({ category }: { category: CatalogCategory }) {
   const selectedItem = useEditor((state) => state.selectedItem)
   const setSelectedItem = useEditor((state) => state.setSelectedItem)
@@ -91,7 +117,7 @@ export function ItemCatalog({ category }: { category: CatalogCategory }) {
                 onClick={() => setActivePlacementTag(null)}
                 type="button"
               >
-                All
+                全部
               </button>
               {placementTags.map((tag) => {
                 const count = placementCount(tag)
@@ -112,7 +138,7 @@ export function ItemCatalog({ category }: { category: CatalogCategory }) {
                     onClick={() => setActivePlacementTag(isActive ? null : tag)}
                     type="button"
                   >
-                    {tag}
+                    {TAG_LABELS[tag] ?? tag}
                     <span
                       className={cn(
                         'text-[10px]',
@@ -149,7 +175,7 @@ export function ItemCatalog({ category }: { category: CatalogCategory }) {
                     onClick={() => setActiveFunctionalTag(isActive ? null : tag)}
                     type="button"
                   >
-                    {tag}
+                    {TAG_LABELS[tag] ?? tag}
                     <span
                       className={cn(
                         'text-[10px]',
@@ -197,7 +223,7 @@ export function ItemCatalog({ category }: { category: CatalogCategory }) {
                   {attachmentIcon && (
                     <div className="absolute right-0.5 bottom-0.5 flex h-4 w-4 items-center justify-center rounded bg-black/60">
                       <Image
-                        alt={item.attachTo === 'ceiling' ? 'Ceiling attachment' : 'Wall attachment'}
+                        alt={item.attachTo === 'ceiling' ? '吊顶附着' : '墙体附着'}
                         className="h-4 w-4"
                         height={16}
                         src={attachmentIcon}

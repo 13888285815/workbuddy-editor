@@ -10,6 +10,16 @@ import { focusTreeNode, handleTreeSelection, TreeNodeWrapper } from './tree-node
 import { TreeNodeActions } from './tree-node-actions'
 import { DropIndicatorLine, useTreeNodeDrag } from './tree-node-drag'
 
+const ROOF_TYPE_LABELS: Record<string, string> = {
+  gable: '人字',
+  hip: '四坡',
+  shed: '单坡',
+  flat: '平顶',
+  gambrel: '复折',
+  dutch: '荷兰式',
+  mansard: '孟莎式',
+}
+
 interface RoofTreeNodeProps {
   nodeId: AnyNodeId
   depth: number
@@ -83,7 +93,7 @@ export const RoofTreeNode = memo(function RoofTreeNode({
   }, [isDropTarget, expanded])
 
   const segmentCount = segments.length
-  const defaultName = `Roof (${segmentCount} segment${segmentCount !== 1 ? 's' : ''})`
+  const defaultName = `屋顶 (${segmentCount}个分段)`
 
   // Hide the dragged segment from every roof while dragging
   const visibleSegments = drag ? segments.filter((seg) => seg.id !== drag.nodeId) : segments
@@ -178,19 +188,21 @@ function RoofSegmentTreeNode({
     [node.id, isDragging, setSelection],
   )
 
+  const roofTypeLabel = ROOF_TYPE_LABELS[node.roofType] ?? node.roofType
+
   const handlePointerDown = useCallback(
     (e: React.PointerEvent) => {
       if (e.button !== 0) return
-      const label = `${node.roofType.charAt(0).toUpperCase() + node.roofType.slice(1)} (${node.width.toFixed(1)}×${node.depth.toFixed(1)}m)`
+      const label = `${roofTypeLabel} (${node.width.toFixed(1)}×${node.depth.toFixed(1)}m)`
       startDrag(node.id, node.type, node.parentId as string, label, e.clientX, e.clientY)
     },
-    [node.id, node.type, node.parentId, node.roofType, node.width, node.depth, startDrag],
+    [node.id, node.type, node.parentId, roofTypeLabel, node.width, node.depth, startDrag],
   )
 
   const handleStartEditing = useCallback(() => setIsEditing(true), [])
   const handleStopEditing = useCallback(() => setIsEditing(false), [])
 
-  const defaultName = `${node.roofType.charAt(0).toUpperCase() + node.roofType.slice(1)} (${node.width.toFixed(1)}x${node.depth.toFixed(1)}m)`
+  const defaultName = `${roofTypeLabel} (${node.width.toFixed(1)}×${node.depth.toFixed(1)}m)`
 
   return (
     <div data-drop-child={node.id}>
